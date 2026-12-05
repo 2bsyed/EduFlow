@@ -4,6 +4,7 @@
 
 ### Modern, Multi-Tenant Institute & Coaching Management SaaS
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-eduflowbd.vercel.app-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://eduflowbd.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -11,6 +12,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 <p align="center">
   <b>EduFlow</b> is a high-performance, full-stack educational management platform engineered for coaching centers, academies, and private schools. Designed with a strict decoupled modern SaaS monorepo architecture featuring <b>Next.js 16</b>, <b>FastAPI</b>, and <b>PostgreSQL</b>.

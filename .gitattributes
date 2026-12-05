@@ -1,0 +1,3 @@
+# Exclude static design exports and auxiliary docs from GitHub language statistics
+others/** linguist-vendored
+docs/** linguist-vendored
