@@ -128,14 +128,10 @@ export function AnimatedCounter({
   const prefersReduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
-  const [display, setDisplay] = useState(prefersReduced ? target : 0);
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (prefersReduced) {
-      setDisplay(target);
-      return;
-    }
-    if (!inView) return;
+    if (prefersReduced || !inView) return;
 
     const controls = animate(0, target, {
       duration,
@@ -145,10 +141,12 @@ export function AnimatedCounter({
     return () => controls.stop();
   }, [inView, target, duration, prefersReduced]);
 
+  const shownValue = prefersReduced ? target : display;
+
   return (
     <span ref={ref}>
       {prefix}
-      {display.toLocaleString("en-US")}
+      {shownValue.toLocaleString("en-US")}
       {suffix}
     </span>
   );

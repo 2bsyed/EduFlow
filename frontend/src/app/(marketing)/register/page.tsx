@@ -1,12 +1,63 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { Icon } from "@/components/ui/Icon";
 import { signIn } from "next-auth/react";
+import {
+  PLAN_TIERS,
+  formatBdt,
+  getPlanPrice,
+  type BillingCycle,
+  type PlanId,
+} from "@/lib/marketing/pricing";
+
+function PlanSelectionBanner() {
+  const searchParams = useSearchParams();
+  const rawPlan = searchParams.get("plan");
+  const rawBilling = searchParams.get("billing");
+  const rawMode = searchParams.get("mode");
+
+  if (!rawPlan || !(rawPlan in PLAN_TIERS)) {
+    return null;
+  }
+
+  const planId = rawPlan as PlanId;
+  const billing: BillingCycle = rawBilling === "monthly" ? "monthly" : "annual";
+  const price = getPlanPrice(planId, billing);
+  const labels: Record<PlanId, string> = {
+    starter: "Starter",
+    growth: "Growth",
+    pro: "Pro",
+  };
+
+  return (
+    <div className="mb-md rounded-xl border border-[#0F6CBD]/25 bg-[#0F6CBD]/5 px-4 py-3 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <div className="w-8 h-8 rounded-lg bg-[#0F6CBD] text-white flex items-center justify-center shrink-0">
+          <Icon name="verified" className="text-[18px]" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-slate-900 truncate">
+            {labels[planId]} Plan · {billing === "annual" ? "Annual (2 Months Free)" : "Monthly"}
+          </p>
+          <p className="text-[11px] text-slate-600">
+            {rawMode === "purchase" ? "Demo checkout confirmed" : "14-day free trial"} · {formatBdt(price.monthlyDisplay)}/mo
+          </p>
+        </div>
+      </div>
+      <Link
+        href="/#pricing"
+        className="text-xs font-semibold text-[#0F6CBD] hover:underline shrink-0"
+      >
+        Change
+      </Link>
+    </div>
+  );
+}
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -67,6 +118,10 @@ export default function RegisterPage() {
         <div className="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-lg sm:p-xl max-w-[520px] w-full shadow-soft my-auto relative overflow-hidden">
           
           {/* Header Banner */}
+          <Suspense fallback={null}>
+            <PlanSelectionBanner />
+          </Suspense>
+
           <div className="text-center mb-lg">
             <div className="inline-flex items-center justify-center w-14 h-14 bg-primary-container/10 rounded-full mb-md text-primary mx-auto">
               <Icon name="rocket_launch" className="text-[30px]" />
